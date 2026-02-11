@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Yay!</title>
+
+<style>
+    
+.hearts{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+}
+
+.hearts span{
+    position:absolute;
+    font-size:24px;
+    animation: spread 4s ease-out infinite;
+    opacity:0;
+}
+
+/* Different directions */
+.hearts span:nth-child(1){animation-delay:0s;}
+.hearts span:nth-child(2){animation-delay:0.5s;}
+.hearts span:nth-child(3){animation-delay:1s;}
+.hearts span:nth-child(4){animation-delay:1.5s;}
+.hearts span:nth-child(5){animation-delay:2s;}
+
+@keyframes spread{
+    0%{
+        transform:translate(0,0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:translate(
+            calc(-200px + 400px * var(--x)),
+            calc(-200px + 400px * var(--y))
+        ) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* Random directions */
+.hearts span:nth-child(1){--x:0;--y:-1;}
+.hearts span:nth-child(2){--x:1;--y:0;}
+.hearts span:nth-child(3){--x:-1;--y:0;}
+.hearts span:nth-child(4){--x:0.7;--y:0.7;}
+.hearts span:nth-child(5){--x:-0.7;--y:0.7;}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background-image: url("https://4kwallpapers.com/images/wallpapers/pink-hearts-black-background-bokeh-glowing-lights-vibrant-2880x1800-3409.jpg  ");
+    background-size: 100% 100%;
+      /* fills screen */
+    background-position: center; /* center image */
+    background-repeat: no-repeat;
+ font-family:Arial;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+img{
+    width:200px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+<div class="hearts">
+  <span>💖</span>
+  <span>💗</span>
+  <span>💕</span>
+  <span>💞</span>
+  <span>💘</span></div>
+
+<div class="card">
+    <h1>💖 YAY!!! 💖</h1>
+    <p>Best decision ever 😘</p>
+
+    <!-- Replace with any cute image -->
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPGbRenVjMBVhQv-r9dI4VScDBVl-Rhgxt9w&s">
+
+    <p>I love you ❤️</p>
+</div>
+
+</body>
+</html>

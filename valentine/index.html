@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Valentine</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+   background-image: url("https://png.pngtree.com/thumb_back/fh260/background/20250121/pngtree-light-pink-background-with-floating-pastel-heart-balloons-image_16909410.jpg  ");
+    background-size: 100% 100%;
+      /* fills screen */
+    background-position: center; /* center image */
+    background-repeat: no-repeat;
+    font-family:Arial;
+}
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    width:320px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+#no{
+    background:#ae07e1;
+    position:relative;
+     color:white;
+}
+
+.buttons{
+    margin-top:20px;
+    position:relative;
+    height:60px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Hey,<br>Will you be my Valentine? 💖</h2>
+    <p>The "No" button is shy 😜</p>
+
+    <div class="buttons">
+        <button id="no">No</button>
+        <button id="yes" onclick="goToLove()">Yes</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+function moveButton(){
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 50;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+// Works for mobile + PC
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("pointerdown", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function goToLove(){
+    window.location.href="yay.html";
+}
+</script>
+
+
+
+</body>
+</html>
